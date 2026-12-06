@@ -1,0 +1,59 @@
+@layer components {
+  /* The dashboard uses DESIGN.md's frontmatter surface palette. */
+  .operations-dashboard {
+    --color-canvas: var(--color-surface);
+    --color-panel: var(--color-surface-container-low);
+    --color-elevated: var(--color-surface-container);
+    --color-interactive: var(--color-surface-container-highest);
+    --color-divider: var(--color-surface-container-high);
+    --color-content: var(--color-on-surface);
+    --color-muted: var(--color-on-surface-variant);
+    --rail-expanded: 15rem;
+  }
+  .operations-dashboard .fo-sidebar-brand { background: var(--color-surface-container-lowest); }
+  .operations-dashboard .fo-app-header { background: var(--color-surface-container); }
+  .operations-dashboard .fo-nav-link:not(.fo-nav-link--active) { color: var(--color-on-surface-variant); }
+  .operations-dashboard .fo-main { max-width: 1920px; margin-inline: auto; }
+  .dashboard-content .fo-page-header { margin-bottom: 0; }
+  .dashboard-content .fo-card { background: var(--color-surface-container-low); border-color: transparent; box-shadow: none; }
+  .dashboard-kpis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .dashboard-kpis > div { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px; }
+  .dashboard-kpis .fo-badge { font-size: 0.6875rem; }
+  .dashboard-kpis > .fo-tone-danger { background: rgb(147 0 10 / 0.35); }
+  .dashboard-kpis > .fo-tone-danger > div:first-child,
+  .dashboard-kpis > .fo-tone-danger strong { color: var(--color-error); }
+  .dashboard-kpis > .fo-tone-success strong { color: var(--color-tertiary); }
+  .dashboard-gauge { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: var(--radius-lg); background: rgb(245 158 11 / 0.2); color: var(--color-primary); }
+  .dashboard-mttr .fo-identity { align-items: flex-start; }
+  .dashboard-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .dashboard-workspace .fo-panel-header { background: var(--color-surface-container); border: 0; }
+  .dashboard-workspace .fo-table-container { border: 0; border-radius: 0; }
+  .dashboard-workspace .fo-table { font-size: 0.75rem; }
+  .dashboard-workspace .fo-table th { background: var(--color-surface-container-lowest); font-size: 0.625rem; }
+  .dashboard-workspace .fo-table td { padding: 1rem 0.75rem; border-bottom: 1px solid var(--color-surface-container-high); }
+  .dashboard-workspace .fo-table td:first-child { min-width: 5rem; }
+  .dashboard-workspace .fo-table td:nth-child(2) { min-width: 9rem; }
+  .dashboard-workspace .fo-table .fo-code { font-size: 0.6875rem; }
+  .dashboard-workspace .fo-table .fo-avatar { width: 1.25rem; height: 1.25rem; font-size: 0.625rem; }
+  .dashboard-workspace .fo-table .fo-identity { gap: 0.375rem; }
+  .dashboard-workspace .fo-table .fo-button { height: 1.75rem; padding-inline: 0.625rem; font-size: 0.6875rem; }
+  .dashboard-workspace .fo-table .fo-actions { justify-content: flex-end; }
+  .dashboard-maintenance .fo-card { background: var(--color-surface-container); padding: 0.75rem; }
+  .dashboard-maintenance .fo-card h3 { font-size: 0.8125rem; line-height: 1.25rem; }
+  .dashboard-maintenance .fo-code { font-size: 0.6875rem; }
+  .dashboard-maintenance .fo-button { height: 1.75rem; font-size: 0.6875rem; }
+  .dashboard-panel-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--color-surface-container-lowest); color: var(--color-muted); font-size: 0.6875rem; }
+  .dashboard-content .fo-camera-preview { min-height: 12rem; }
+  .dashboard-content .fo-camera-preview img { height: 12rem; aspect-ratio: auto; }
+  .dashboard-content section[aria-label='Diagnostic camera previews'] > .fo-card { position: relative; }
+  .dashboard-content section[aria-label='Diagnostic camera previews'] > .fo-card > div:last-child { position: absolute; inset: auto 0 0; padding-top: 3rem; background: linear-gradient(transparent, var(--color-surface-container-lowest)); }
+  .dashboard-content section[aria-label='Diagnostic camera previews'] h3 { color: var(--color-primary); text-transform: uppercase; font-size: 0.6875rem; line-height: 1rem; }
+  .dashboard-content section[aria-label='Diagnostic camera previews'] p { font-size: 0.6875rem; }
+  .dashboard-session { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1rem; border-radius: var(--radius-xl); background: var(--color-surface-container-lowest); }
+  .dashboard-session > .fo-actions > .fo-identity { background: var(--color-surface-container-low); padding: 0.5rem 0.75rem; border-radius: var(--control-radius); }
+  @media (min-width: 600px) { .dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1280px) {
+    .dashboard-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .dashboard-workspace { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
+}

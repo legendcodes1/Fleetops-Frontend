@@ -1,0 +1,35 @@
+@layer components {
+  .user-management { min-width: 0; }
+  .user-management .fo-page-header { margin-bottom: 0; }
+  .user-management .fo-page-header > div:first-child { flex: 1; min-width: min(100%, 28rem); }
+  .user-management .fo-page-header > .fo-actions { flex-shrink: 0; max-width: 100%; }
+  .user-management .fo-heading { font-size: var(--text-headline-lg); line-height: 2rem; }
+  .user-directory-search { width: min(100%, 16rem); }
+  .user-management-metrics { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gutter); }
+  .user-management .fo-card { background: var(--color-surface-container); box-shadow: none; border: 1px solid var(--color-surface-container-high); }
+  .user-management-metrics > .fo-card { min-width: 0; }
+  .user-directory .fo-panel-header { background: var(--color-surface-container-low); }
+  .user-directory .fo-table-container { border: 0; border-radius: 0; }
+  .user-directory .fo-table { font-size: 0.75rem; }
+  .user-directory .fo-table th { background: var(--color-surface-container-lowest); color: var(--color-on-surface-variant); }
+  .user-directory .fo-table td { padding: 1rem; border-bottom: 1px solid var(--color-surface-container-high); }
+  .user-directory .fo-table td:first-child { min-width: 17rem; }
+  .user-directory .fo-table td:nth-child(3) { min-width: 10rem; }
+  .user-directory .fo-table td:nth-child(5) { min-width: 10rem; }
+  .user-directory .fo-table .fo-actions { justify-content: flex-end; }
+  .user-directory .fo-table .fo-button { height: 1.75rem; padding-inline: 0.5rem; font-size: 0.6875rem; white-space: nowrap; }
+  .user-directory .fo-pagination { padding: 0.75rem 1rem; background: var(--color-surface-container-low); color: var(--color-muted); font-size: 0.75rem; }
+  .user-directory .fo-identifier { font-size: 0.625rem; }
+  .user-directory .fo-identity { align-items: flex-start; }
+  .user-management-overlay { background: var(--color-surface-container-high); }
+  .user-management-overlay .fo-overlay-header { background: var(--color-surface-container); }
+  .user-management-overlay .fo-overlay-header > div { min-width: 0; overflow-wrap: anywhere; }
+  .user-management-overlay .fo-overlay-body { padding: 1.25rem; }
+  .user-management-overlay .fo-role-option { background: var(--color-surface-container); padding: 0.75rem; }
+  .user-management-overlay .fo-role-option:has(input:checked) { border-color: var(--color-primary-container); }
+  .user-management-overlay .fo-details > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .user-access-drawer { width: min(560px, 100vw); }
+  .user-management-overlay::backdrop { backdrop-filter: blur(4px); }
+  @media (min-width: 600px) { .user-management-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1280px) { .user-management-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+}

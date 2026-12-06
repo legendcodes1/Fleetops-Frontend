@@ -1,0 +1,31 @@
+@layer components {
+  .account-page { max-width: 1440px; margin-inline: auto; min-width: 0; }
+  .account-page .fo-page-header { margin-bottom: 0; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-divider); }
+  .account-page .fo-page-header > div:first-child { flex: 1; min-width: min(100%, 25rem); }
+  .account-page .fo-page-header > .fo-actions { flex-shrink: 0; max-width: 100%; }
+  .account-page .fo-heading { font-size: var(--text-headline-lg); line-height: 2rem; }
+  .account-signout-button { color: var(--color-error); background: rgb(147 0 10 / 0.2); border-color: rgb(255 180 171 / 0.4); }
+  .account-signout-button:hover { background: rgb(147 0 10 / 0.4); }
+  .account-content-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .account-content-grid .fo-card { min-width: 0; background: var(--color-surface-container); border: 1px solid var(--color-divider); box-shadow: none; }
+  .account-content-grid .fo-panel-header { background: var(--color-surface-container-low); }
+  .account-card-body, .account-password-form { padding: 1.25rem; }
+  .account-identity-card .fo-details { gap: 0; }
+  .account-identity-card .fo-details > div { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding-block: 1rem; border-bottom: 1px solid var(--color-divider); }
+  .account-identity-card .fo-details > div:last-child { border-bottom: 0; }
+  .account-identity-card .fo-details dt { align-self: center; }
+  .account-identity-card .fo-details dd { font-size: var(--text-body-md); }
+  .account-identity-card .fo-identifier { max-width: 100%; font-size: 0.6875rem; }
+  .account-password-requirements { padding: 1rem; background: var(--color-surface-container-low); border: 1px solid var(--color-divider); border-radius: var(--control-radius); }
+  .account-password-rules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .account-password-rules li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: var(--text-body-sm); }
+  .account-password-rules li > svg { flex: none; margin-top: 0.125rem; }
+  .account-password-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--color-divider); }
+  .account-password-actions > p { flex: 1 1 12rem; }
+  @media (min-width: 600px) {
+    .account-identity-card .fo-details > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; }
+    .account-password-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .account-password-rules li:last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1100px) { .account-content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+}

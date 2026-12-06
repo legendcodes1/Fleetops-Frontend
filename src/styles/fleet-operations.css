@@ -1,0 +1,42 @@
+@layer components {
+  .fleet-operations { min-width: 0; }
+  .fleet-operations .fo-page-header { margin-bottom: 0; }
+  .fleet-operations .fo-page-header > div:first-child { flex: 1; min-width: min(100%, 25rem); }
+  .fleet-operations .fo-page-header > .fo-actions { flex-shrink: 0; max-width: 100%; }
+  .fleet-operations .fo-heading { font-size: var(--text-headline-lg); line-height: 2rem; }
+  .fleet-operations .fo-card, .fleet-operations .fo-metric-strip { background: var(--color-surface-container-low); border-color: var(--color-surface-container-high); box-shadow: none; }
+  .fleet-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.75rem; }
+  .fleet-filter-bar > .fo-search { flex: 1 1 17rem; min-width: 0; max-width: 100%; }
+  .fleet-filter-bar .fo-filter { flex-wrap: wrap; max-width: 100%; }
+  .fleet-filter-bar .fo-filter select { max-width: 100%; }
+  .fleet-filter-bar .fo-segments { max-width: 100%; }
+  .fleet-filter-bar .fo-segment span { font-size: var(--text-body-sm); }
+  .fleet-table-card { overflow: hidden; }
+  .fleet-table-card .fo-table-container { border: 0; border-radius: 0; }
+  .fleet-table-card .fo-table { font-size: 0.75rem; }
+  .fleet-table-card .fo-table th { background: var(--color-surface-container-lowest); color: var(--color-on-surface-variant); }
+  .fleet-table-card .fo-table td { padding: 1rem 0.75rem; border-bottom: 1px solid var(--color-surface-container-high); }
+  .fleet-table-card .fo-table td:first-child { min-width: 3rem; }
+  .fleet-table-card .fo-table .fo-identity { align-items: flex-start; }
+  .fleet-table-card .fo-table .fo-identity > div { min-width: 9rem; }
+  .fleet-table-card .fo-table .fo-avatar { width: 1.75rem; height: 1.75rem; }
+  .fleet-table-card .fo-table .fo-identifier { font-size: 0.625rem; }
+  .fleet-table-card .fo-table .fo-identifier, .fleet-table-card .fo-table .fo-badge { white-space: nowrap; }
+  .fleet-table-card .fo-table .fo-button { height: 1.75rem; padding-inline: 0.5rem; font-size: 0.6875rem; white-space: nowrap; }
+  .fleet-table-card .fo-table .fo-icon-button { width: 1.75rem; padding: 0; }
+  .fleet-table-card .fo-table .fo-actions { min-width: 8rem; }
+  .fleet-table-card .fo-pagination { padding: 0.75rem; background: var(--color-surface-container-lowest); font-size: 0.75rem; }
+  .work-orders-table .fo-table td:first-child { min-width: 17rem; max-width: 25rem; }
+  .work-orders-table .fo-table td:nth-child(2) { min-width: 10rem; }
+  .work-orders-table .fo-table .fo-identity > div { min-width: 0; }
+  .fleet-operations-overlay { width: min(580px, calc(100vw - 1.5rem)); background: var(--color-surface-container-high); }
+  .fleet-operations-overlay.fo-drawer { width: min(580px, 100vw); }
+  .fleet-operations-overlay .fo-overlay-header { background: var(--color-surface-container); }
+  .fleet-operations-overlay .fo-overlay-header > div { min-width: 0; overflow-wrap: anywhere; }
+  .fleet-operations-overlay .fo-overlay-body { padding: 1.25rem; }
+  .fleet-operations-overlay .fo-details > div { grid-template-columns: minmax(0, 1fr); gap: 0.375rem; }
+  .fleet-operations-overlay .fo-input { min-width: 0; }
+  .fleet-operations-overlay::backdrop { backdrop-filter: blur(4px); }
+  .fleet-form-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  @media (min-width: 600px) { .fleet-form-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+}

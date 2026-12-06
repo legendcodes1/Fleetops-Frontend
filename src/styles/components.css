@@ -1,0 +1,56 @@
+/* Utilities can override these reusable component defaults. */
+@layer components {
+  .fo-heading { font-size: var(--text-headline-xl-mobile); line-height: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+  .fo-label { font-size: var(--text-label-sm); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .fo-code { font-size: var(--text-code-sm); line-height: 1rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; font-feature-settings: 'tnum', 'zero'; }
+  .fo-numeric { font-variant-numeric: tabular-nums; }
+  .fo-grid { display: grid; grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr)); gap: var(--layout-gutter); padding: var(--layout-margin); }
+  .fo-metrics { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gutter); }
+  .fo-panel { background: var(--color-panel); border: 1px solid var(--color-elevated); border-radius: var(--radius-lg); }
+  .fo-card { background: var(--color-elevated); color: var(--color-content); border: 1px solid var(--color-divider); border-radius: var(--radius-lg); box-shadow: inset 0 1px rgb(255 255 255 / 0.05); }
+  .fo-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: var(--control-height); padding: 0 0.875rem; border: 1px solid transparent; border-radius: var(--control-radius); font-size: var(--text-body-md); font-weight: 600; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; }
+  .fo-button--primary { background: var(--color-action); color: var(--color-panel); }
+  .fo-button--primary:hover { background: var(--color-action-hover); }
+  .fo-button--secondary { background: var(--color-elevated); border-color: var(--color-divider); color: var(--color-content); }
+  .fo-button--secondary:hover { background: var(--color-interactive); border-color: #475569; }
+  .fo-button--destructive { background: var(--color-danger); color: white; }
+  .fo-button--destructive:hover { background: var(--color-danger-hover); }
+  .fo-button--ghost { background: transparent; color: var(--color-muted); }
+  .fo-button--ghost:hover { background: var(--color-elevated); color: var(--color-content); }
+  .fo-button:disabled { opacity: 0.5; pointer-events: none; }
+  .fo-input { width: 100%; height: var(--control-height); padding: 0 0.75rem; background: var(--color-canvas); border: 1px solid var(--color-divider); border-radius: var(--control-radius); color: var(--color-content); }
+  textarea.fo-input { min-height: 6rem; height: auto; padding-block: 0.5rem; resize: vertical; }
+  .fo-input::placeholder { color: var(--color-subtle); }
+  .fo-input:focus-visible { border-color: var(--color-action); outline: 1px solid var(--color-action); outline-offset: 0; }
+  .fo-input[aria-invalid='true'] { border-color: var(--color-danger); }
+  .fo-input:disabled { opacity: 0.5; cursor: not-allowed; }
+  .fo-checkbox { width: 1rem; height: 1rem; border-radius: var(--radius-sm); accent-color: var(--color-action); }
+  .fo-badge { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 22px; padding: 0.125rem 0.5rem; border: 1px solid var(--badge-border, rgb(100 116 139 / 0.3)); border-radius: var(--control-radius); background: var(--badge-bg, rgb(100 116 139 / 0.15)); color: var(--badge-text, var(--color-muted)); font-size: var(--text-body-sm); line-height: 1rem; font-weight: 500; }
+  .fo-badge::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--badge-dot, var(--color-subtle)); }
+  .fo-badge--operational { --badge-bg: rgb(16 185 129 / 0.12); --badge-border: rgb(16 185 129 / 0.3); --badge-text: #34d399; --badge-dot: var(--color-success); }
+  .fo-badge--warning { --badge-bg: rgb(245 158 11 / 0.12); --badge-border: rgb(245 158 11 / 0.3); --badge-text: #fbbf24; --badge-dot: var(--color-action); }
+  .fo-badge--critical { --badge-bg: rgb(239 68 68 / 0.15); --badge-border: rgb(239 68 68 / 0.4); --badge-text: #f87171; --badge-dot: var(--color-danger); }
+  .fo-badge--live::before { animation: fo-pulse 1.5s ease-in-out infinite; }
+  .fo-table-container { overflow-x: auto; border: 1px solid var(--color-elevated); border-radius: var(--radius-lg); background: var(--color-panel); color: var(--color-content); }
+  .fo-table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+  .fo-table th { height: 32px; padding: 0.5rem 0.75rem; background: var(--color-canvas); border-bottom: 1px solid var(--color-divider); font-size: var(--text-label-sm); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-muted); }
+  .fo-table td { height: 44px; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-elevated); }
+  .fo-table tbody tr:hover { background: var(--color-elevated); }
+  .fo-table tr[aria-selected='true'] { background: var(--color-interactive); }
+  .fo-table tr[aria-selected='true'] td:first-child { box-shadow: inset 2px 0 var(--color-action); }
+  .fo-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; min-height: 40px; padding: 0.25rem 0.75rem; font-variant-numeric: tabular-nums; }
+  .fo-menu { background: var(--color-elevated); color: var(--color-content); border: 1px solid #475569; border-radius: var(--control-radius); padding: 0.25rem; box-shadow: var(--shadow-menu); }
+  .fo-menu-item { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 32px; padding: 0.375rem 0.75rem; border-radius: var(--control-radius); font-size: var(--text-label-md); text-align: left; }
+  .fo-menu-item:hover { background: var(--color-interactive); }
+  .fo-menu-item--destructive { color: var(--color-danger); }
+  .fo-modal { width: min(480px, calc(100vw - 1.5rem)); margin: auto; padding: 1.5rem; border: 1px solid #475569; border-radius: var(--radius-xl); background: var(--color-elevated); color: var(--color-content); }
+  .fo-modal::backdrop { background: var(--overlay-scrim); }
+  .fo-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+  @media (min-width: 768px) {
+    .fo-heading { font-size: var(--text-headline-xl); line-height: 2.5rem; letter-spacing: -0.02em; }
+    .fo-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1280px) { .fo-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .fo-badge--live::before { animation: none; } .fo-button { transition: none; } }
+}
+@keyframes fo-pulse { 50% { opacity: 0.35; } }

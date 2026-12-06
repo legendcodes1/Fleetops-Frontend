@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test'
+
+test('operations dashboard loads and confirms asset actions', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/overview')
+  await expect(page.getByRole('heading', { name: 'Operations Overview & Metric Summary' })).toBeVisible()
+  await expect(page.getByRole('table')).toBeVisible()
+  await page.locator('img').evaluateAll(async images => {
+    await Promise.all(images.map(image => { image.loading = 'eager'; return image.decode() }))
+  })
+  await page.screenshot({ path: 'test-results/dashboard-desktop.png', fullPage: true })
+  await page.getByRole('button', { name: 'Return to Service' }).first().click()
+  const dialog = page.getByRole('dialog', { name: 'Return Asset to Service' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('AST-400')
+  await page.keyboard.press('Escape')
+  await expect(dialog).not.toBeVisible()
+  await expect(page.getByRole('button', { name: 'Return to Service' }).first()).toBeFocused()
+  await page.getByRole('button', { name: 'Return to Service' }).first().click()
+  await dialog.getByRole('button', { name: 'Commit Status Update' }).click()
+  await expect(page.getByRole('button', { name: 'Return to Service' })).toHaveCount(2)
+  await expect(page.getByRole('region', { name: 'Operational summary' })).toContainText('113 Active')
+})
+
+test('mobile dashboard fits the screen and exposes navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/overview')
+  await expect(page.getByRole('heading', { name: 'Operations Overview & Metric Summary' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await page.locator('img').evaluateAll(async images => {
+    await Promise.all(images.map(image => { image.loading = 'eager'; return image.decode() }))
+  })
+  await page.screenshot({ path: 'test-results/dashboard-mobile.png', fullPage: true })
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible()
+  await page.getByRole('button', { name: 'Close navigation' }).click()
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' })).not.toBeVisible()
+  await page.getByRole('button', { name: 'Manage WO-8841' }).click()
+  await expect(page.getByRole('dialog', { name: 'Work Order Action Hub' })).toBeVisible()
+  await page.getByRole('button', { name: 'Dismiss', exact: true }).click()
+  await expect(page.getByRole('dialog')).not.toBeVisible()
+})
